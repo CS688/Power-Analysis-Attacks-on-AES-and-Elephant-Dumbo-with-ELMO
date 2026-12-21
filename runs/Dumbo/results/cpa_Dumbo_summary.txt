@@ -1,0 +1,24 @@
+CPA on Dumbo runs/Dumbo: 1000 traces x 338 samples
+model HW(SBox((A1[i] xor mask[i]) xor const_i)), const_0=0x75, const_19=0xae, noise sigma=0
+byte  best  max|rho|  second  margin  peak sample
+   0  0x17    0.8412  0x87   0.1351          122
+   1  0xd0    0.8513  0x40   0.1216          132
+   2  0x7b    0.8561  0xeb   0.1132          142
+   3  0x23    0.8326  0xb3   0.1393          152
+   4  0xbb    0.8459  0x2b   0.1467          162
+   5  0xed    0.8383  0x7d   0.1054          172
+   6  0xcd    0.8380  0x5d   0.1351          182
+   7  0x4d    0.8431  0xdd   0.1244          192
+   8  0xd3    0.8427  0x43   0.1356          202
+   9  0x23    0.8549  0xb3   0.1356          212
+  10  0xd6    0.8500  0x46   0.1305          222
+  11  0x36    0.8561  0xa6   0.1359          232
+  12  0x1c    0.8557  0x8c   0.1311          242
+  13  0xcf    0.8524  0x5f   0.1388          252
+  14  0x83    0.8445  0x13   0.1274          262
+  15  0xf5    0.8445  0x65   0.1391          272
+  16  0xaf    0.8251  0x3f   0.1208          282
+  17  0x6d    0.8418  0xfd   0.1351          292
+  18  0xf5    0.8453  0x65   0.1079          302
+  19  0xee    0.8574  0xe6   0.1020          312
+recovered mask_K^1,0 = 17d07b23bbedcd4dd323d6361ccf83f5af6df5ee

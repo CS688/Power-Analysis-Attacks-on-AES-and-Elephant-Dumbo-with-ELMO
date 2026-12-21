@@ -1,0 +1,20 @@
+CPA on runs/cpa: 1000 traces x 2014 samples, model HW(Sbox(p xor k)), added noise sigma = 0.01
+byte  true  best  rank(true)  max|rho|(true)  best wrong  peak sample
+   0  0x2b  0x2b           0           0.194       0.147          124
+   1  0x7e  0xac           3           0.146       0.153          264
+   2  0x15  0x47          83           0.117       0.155          888
+   3  0x16  0x16           0           0.170       0.152          176
+   4  0x28  0x40           3           0.137       0.152          171
+   5  0xae  0xae           0           0.158       0.146          144
+   6  0xd2  0xc8          42           0.122       0.154          273
+   7  0xa6  0x3e           1           0.151       0.168          216
+   8  0xab  0xab           0           0.211       0.152          211
+   9  0xf7  0xf7           0           0.180       0.147          188
+  10  0x15  0x15           0           0.158       0.154          155
+  11  0x88  0x88           0           0.164       0.142          250
+  12  0x09  0x09           0           0.197       0.163          244
+  13  0xcf  0xcf           0           0.172       0.147          229
+  14  0x4f  0x4f           0           0.166       0.147          198
+  15  0x3c  0x3c           0           0.166       0.151          131
+recovered key 2bac471640aec83eabf7158809cf4f3c  (WRONG; true 2b7e151628aed2a6abf7158809cf4f3c)
+byte 0: correct key ranked first from 466 traces on (tested steps 10..1000)

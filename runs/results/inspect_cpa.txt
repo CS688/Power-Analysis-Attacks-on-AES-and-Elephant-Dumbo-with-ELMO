@@ -1,0 +1,12 @@
+Experiment: runs/cpa
+Traces: 1000, samples per trace: 2014 (all traces have equal length)
+Functional check: 1000/1000 ciphertexts match reference AES
+  trace 1: pt ffe42279f3bd068366a852c1bb9651f3 -> ct 6f6a99dddd931a6b48d0f8d0630ad144
+Sample value range: min 0.0286, max 0.1187, mean 0.0637 (modelled differential voltage, arbitrary units)
+Samples whose value depends on the data (differ between traces): 1636/2014
+Samples from non-profiled instructions (modelled with zero operands -> constant): 355/2014; data-dependent among them: 0
+Executed instructions in trigger window (trace 1): 1995
+  first: 0x080006a0 str r5,[r4,#0xE0000004] [starttrigger] | 0x080006a2 pop {r0 [starttrigger] | 0x080006a4 bx r14 [starttrigger]
+  last:  0x080006ae eors r4,r5 [endtrigger] | 0x080006b0 movs r5,#0x00 [endtrigger] | 0x080006b2 str (endtrigger store) [endtrigger]
+  instructions per function: mbedtls_aes_encrypt=1978, main=7, endtrigger=7, starttrigger=3
+  most common instructions: ldr=984, str=238, lsls=181, eors=165, lsrs=132, ands=120, ldrb=64, strb=32

@@ -1,0 +1,8 @@
+Experiment: runs/Dumbo
+Traces: 1000, samples per trace: 338
+A1 inputs: 1000 x 20 bytes
+Functional check: 1000/1000 printed tags match tags.npy
+  trace 1 tag: got f97d1ef722b1d99a expected f97d1ef722b1d99a
+Sample value range: min 0.0290, max 0.1109, mean 0.0604
+Samples whose value depends on the data: 195/338
+Determinism: no duplicate A1 blocks in this experiment

@@ -1,4 +1,29 @@
-output/**
+# --- macOS / editors / Python ---
+.DS_Store
+.vscode/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# --- ELMO simulator: compiled binary and working output ---
+/elmo
+/output/
+/input/data.txt
+
+# --- Raw simulation runs (large, can be regenerated with the fixed seeds) ---
+/runs/*/traces/
+/runs/*/asmoutput/
+/runs/*/nonprofiledindexes/
+/runs/*/fixedvsrandomtstatistics.txt
+/runs/*/printdata.txt
+/runs/*/randdata.txt
+/runs/*/data.txt
+/runs/*/*.npy
+
+# Kept on purpose: small, and the Dumbo scripts load it at start-up
+!/runs/Dumbo_profiling/weights.npy
+
+# --- Build products ---
 *.elf
 *.bin
 *.map
@@ -6,3 +31,8 @@ output/**
 *.list
 *.d
 *.o
+/target/Dumbo/kat_test
+
+# Kept on purpose: prebuilt ELMO objects that the target Makefiles link against
+!/Examples/elmoasmfunctions.o
+!/Examples/DPATraces/MBedAES/vector.o

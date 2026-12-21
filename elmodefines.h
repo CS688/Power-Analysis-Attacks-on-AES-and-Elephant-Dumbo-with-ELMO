@@ -63,30 +63,30 @@
 
 FILE *fpvcd;
 
-unsigned int read32 ( unsigned int );
-unsigned int read_register ( unsigned int );
+unsigned int read32(unsigned int);
+unsigned int read_register(unsigned int);
 
-#define DBUGFETCH   0
-#define DBUGRAM     0
-#define DBUGRAMW    0
-#define DBUGREG     0
-#define DISS        0
-#define DBUG        0
+#define DBUGFETCH 0
+#define DBUGRAM 0
+#define DBUGRAMW 0
+#define DBUGREG 0
+#define DISS 0
+#define DBUG 0
 
 #define ROMADDMASK 0xFFFFF
 #define RAMADDMASK 0xFFFFF
 
-#define ROMSIZE (ROMADDMASK+1)
-#define RAMSIZE (RAMADDMASK+1)
+#define ROMSIZE (ROMADDMASK + 1)
+#define RAMSIZE (RAMADDMASK + 1)
 
-unsigned short rom[ROMSIZE>>1];
-unsigned short ram[RAMSIZE>>1];
+unsigned short rom[ROMSIZE >> 1];
+unsigned short ram[RAMSIZE >> 1];
 
-#define CPSR_N (1<<31)
-#define CPSR_Z (1<<30)
-#define CPSR_C (1<<29)
-#define CPSR_V (1<<28)
-#define CPSR_Q (1<<27)
+#define CPSR_N (1 << 31)
+#define CPSR_Z (1 << 30)
+#define CPSR_C (1 << 29)
+#define CPSR_V (1 << 28)
+#define CPSR_Q (1 << 27)
 
 unsigned int vcdcount;
 unsigned int output_vcd;
@@ -99,7 +99,7 @@ unsigned int systick_calibrate;
 unsigned int halfadd;
 unsigned int cpsr;
 unsigned int handler_mode;
-unsigned int reg_norm[16]; //normal execution mode, do not have a thread model
+unsigned int reg_norm[16]; // normal execution mode, do not have a thread model
 unsigned long fetches;
 unsigned long reads;
 unsigned long writes;
@@ -107,22 +107,22 @@ unsigned long systick_ints;
 
 /*******************************************************************************************/
 /*ELMO*/
-#define MEMORY_EXTENSION//memory extension that keeps track of the read/write bus
+#define MEMORY_EXTENSION // memory extension that keeps track of the read/write bus
 #define FIXEDVSRANDOM
-//#define MASKFLOW
-//#define ENERGYMODEL
+// #define MASKFLOW
+// #define ENERGYMODEL
 
-//#define DIFFTRACELENGTH
-//#define BINARYTRACES
-//#define MEANCENTRE
-//#define POWERTRACES
-//#define POWERMODEL_HW
+// #define DIFFTRACELENGTH
+// #define BINARYTRACES
+// #define MEANCENTRE
+// #define POWERTRACES
+// #define POWERMODEL_HW
 
 // Toggle between 1 (for on) or 0 (for off)
 #define PRINTALLASMTRACES 0
 #define PRINTALLNONPROFILEDTRACES 0
 #define CYCLEACCURATE 1
-#define NTRACE //Load number of traces from the command line arguments
+#define NTRACE // Load number of traces from the command line arguments
 
 #define FIXEDVSRANDOMFAIL 4.5
 #define PRINTTRACENOINTERVAL 1
@@ -142,7 +142,7 @@ unsigned long systick_ints;
 #endif
 #endif
 
-#define COEFFSFILE "coeffs_M3.txt"
+#define COEFFSFILE "coeffs.txt"
 
 #define OUTPUTFOLDER "output"
 #define TRACEFOLDER "output/traces/"
@@ -157,7 +157,7 @@ unsigned long systick_ints;
 #define ASMOUTPUTFILE "asmtrace%05d.txt"
 
 // Change to give path to data file if being used
-#define DATAFILEPATH "Examples/randdata100000.txt"
+#define DATAFILEPATH "input/data.txt"
 
 #define RANDDATAFILE "output/randdata.txt"
 #define UARTOUTFILE "output/printdata.txt"
@@ -165,15 +165,14 @@ unsigned long systick_ints;
 #define RESISTANCE 360
 #define SUPPLYVOLTAGE 3
 
-//8 MHz
+// 8 MHz
 #define CLOCKCYCLETIME 0.000000125
 
-//Default values for automatic TVLA
+// Default values for automatic TVLA
 #define TVLA_ALPHA 0.00001
 #define EFFECTIVESIZE 0.01
 #define TVLA_BETA 0.1
 #define NUMTRACES 200
-
 
 FILE *randdata, *uartout, *indexesfile, *datafile, *asmoutput, *maskflow;
 
@@ -196,35 +195,36 @@ unsigned int fixedvsrandomtest;
 double energy;
 
 // Coeffiecients for power model
-double constant[5], PrvInstr[4][5], SubInstr[4][5], Operand1[32][5], Operand2[32][5], BitFlip1[32][5], BitFlip2[32][5],  HWOp1PrvInstr[4][5], HWOp2PrvInstr[4][5], HDOp1PrvInstr[4][5], HDOp2PrvInstr[4][5], HWOp1SubInstr[4][5], HWOp2SubInstr[4][5], HDOp1SubInstr[4][5], HDOp2SubInstr[4][5], Operand1_bitinteractions[496][5], Operand2_bitinteractions[496][5], BitFlip1_bitinteractions[496][5], BitFlip2_bitinteractions[496][5];
+double constant[5], PrvInstr[4][5], SubInstr[4][5], Operand1[32][5], Operand2[32][5], BitFlip1[32][5], BitFlip2[32][5], HWOp1PrvInstr[4][5], HWOp2PrvInstr[4][5], HDOp1PrvInstr[4][5], HDOp2PrvInstr[4][5], HWOp1SubInstr[4][5], HWOp2SubInstr[4][5], HDOp1SubInstr[4][5], HDOp2SubInstr[4][5], Operand1_bitinteractions[496][5], Operand2_bitinteractions[496][5], BitFlip1_bitinteractions[496][5], BitFlip2_bitinteractions[496][5];
 // Parameters for calculating the sample size for standard Fix-vs-Random TVLA
 double EffectiveSize, Statistical_alpha, Statistical_beta;
 int N;
 
-struct bit32maskflow{
-    
+struct bit32maskflow
+{
+
     uint8_t maskflow[128][32];
     unsigned int count;
     unsigned int fixedvsrandomfail;
     struct bit32maskflow *next;
-    
 };
 
 typedef struct bit32maskflow bit32_maskflow;
 
-struct bit16maskflow{
-    
+struct bit16maskflow
+{
+
     uint8_t maskflow[128][16];
     unsigned int count;
     unsigned int fixedvsrandomfail;
     struct bit16maskflow *next;
-    
 };
 
 typedef struct bit16maskflow bit16_maskflow;
 
-struct data_flow {
-    
+struct data_flow
+{
+
     unsigned int op1;
     unsigned int op1_binary[32];
     unsigned int op1_bitflip[32];
@@ -241,7 +241,6 @@ struct data_flow {
     unsigned int writebus;
 #endif
     struct data_flow *next;
-    
 };
 
 typedef struct data_flow dataflow;
@@ -250,9 +249,8 @@ dataflow *dataptr, *current, *previous, *subsequent, *start;
 
 bit32_maskflow *masktable;
 
-bit16_maskflow ram_maskflow[RAMSIZE>>1];
+bit16_maskflow ram_maskflow[RAMSIZE >> 1];
 bit32_maskflow reg_norm_maskflow[16];
 
-void write16_maskflow ( unsigned int addr, bit32_maskflow data );
-void write32_maskflow ( unsigned int addr, bit32_maskflow data );
-
+void write16_maskflow(unsigned int addr, bit32_maskflow data);
+void write32_maskflow(unsigned int addr, bit32_maskflow data);
